@@ -1,0 +1,93 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Lucida Sans', Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #d8a6ff, #c5c9ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #fff;
+}
+
+.about-container {
+  width: 100%;
+  padding: 2rem;
+}
+
+.about-card {
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.about-section {
+  margin-bottom: 1.5rem;
+}
+
+.about-section h2 {
+  font-size: 1.3rem;
+  color: #b794f4;
+  margin-bottom: 0.6rem;
+}
+
+.about-section p,
+.about-section ul {
+  font-size: 0.95rem;
+  line-height: 1.5rem;
+}
+
+ul {
+  list-style: square inside;
+  padding-left: 0.5rem;
+}
+
+.about-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #b794f4;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: #d6bcfa;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .about-card {
+    padding: 1.5rem;
+  }
+  header h1 {
+    font-size: 1.5rem;
+  }
+  .about-footer {
+    flex-direction: column;
+    gap: 0.8rem;
+    text-align: center;
+  }
+}
