@@ -1,148 +1,163 @@
-# Profile Card — HNG13 Frontend Task
+# Profile Card Project (HNG13 Frontend Internship)
 
-A **responsive profile card** built with **HTML, CSS, and JavaScript**, designed following modern UI standards and accessibility best practices.  
-The card displays a developer’s basic information, hobbies, dislikes, social media links, and a live date-time section that updates every second (showing both readable time and milliseconds).
-
-![Screenshot](./Screenshot%202025-10-19%20144330.png)
+This project is a multi-page responsive frontend built with **pure HTML, CSS, and JavaScript** for the **HNG13 Frontend Internship**.  
+It consists of three main pages — a **Profile Card**, a **Contact Page**, and an **About Me Page** — each fully accessible, semantically structured, and styled consistently to maintain a cohesive visual identity.
 
 ---
 
-## Features
-- **Profile Display** — shows avatar, name, and professional role.  
-- **Modern Glassmorphism Design** — smooth gradients, rounded corners, and soft shadows.  
-- **Hobbies & Dislikes Section** — neatly arranged in responsive columns.  
-- **Social Links Row** — includes GitHub, LinkedIn, Figma, Telegram, and Dribbble icons.  
--  **Live Time Section** — dynamically updates every second, showing both formatted time and milliseconds.  
-- **Fully Responsive** — adapts gracefully to mobile and desktop screens.  
-- **Accessible Markup** — includes ARIA labels and semantic tags for screen readers.
-
----
-
-## Folder Structure
+## Project Structure
 
 ```
-profile-card/
+project-root/
 │
-├── index.html          # Main HTML file
-├── main.css            # Styling (layout, colors, responsiveness)
-├── index.js            # JavaScript logic (real-time clock)
-├── Screenshot 2025-10-19 144330.png  # UI reference image
-└── README.md           # Documentation
+├── index.html            # Profile Card Page
+├── main.css              # Profile Card styling
+│
+├── contact.html          # Contact Me Page
+├── contact.css           # Styling for Contact Page
+├── contact.js            # JavaScript validation for Contact Page
+│
+├── about.html            # About Me Page
+├── about.css             # Styling for About Page
+│
+└── assets/               # (Optional) Folder for images or icons
 ```
 
 ---
 
-## Technologies Used
+## Overview of Each Page
 
-- **HTML5** — semantic structure  
-- **CSS3** — gradient background, flexbox/grid responsiveness, animations  
-- **JavaScript (ES6)** — real-time clock update logic  
-- **Simple Icons CDN** — lightweight vector social icons  
+### 1. Profile Card (`index.html`)
+A personal profile interface displaying:
+- Avatar, name, stack, and biography.
+- Lists of hobbies and dislikes.
+- Social media links.
+- A link to the Contact Page.
+- A real-time JavaScript-powered time display.
 
----
-
-## Getting Started Locally
-
-Follow these steps to run the project locally on your system:
-
-### 1. Clone the Repository
-If this project is hosted on GitHub:
-```bash
-git clone https://github.com/<your-username>/profile-card.git
-cd profile-card
-```
-If not, simply download the folder and extract it.
-
-### 2. Open in Your Code Editor
-Use **VS Code** or any preferred editor.
-
-### 3. Run Locally
-No build process required — it’s a pure HTML/CSS/JS project.
-
-**Option 1 — Open Directly**
-- Double-click `index.html`  
-  or  
-- Right-click → “Open with Live Server” (if using VS Code extension)
-
-**Option 2 — Run Simple Local Server (optional)**
-If you want to use a lightweight local server:
-```bash
-# Python 3
-python -m http.server 8080
-```
-Then open your browser and visit:
-```
-http://localhost:8080
-```
+**Accessibility and semantics**
+- Semantic elements (`article`, `section`, `figure`) used throughout.
+- Proper `alt` text for images.
+- Fully keyboard accessible.
 
 ---
 
-## Code Overview
+### 2. Contact Us Page (`contact.html`)
+A user-friendly and accessible form allowing visitors to reach out.  
+It includes input validation and dynamic feedback messages.
 
-### **HTML**
-Defines the structure of the card:
-- `<header>` for profile info  
-- `<section>` for bio, hobbies, dislikes, and socials  
-- `<footer>` for live time display  
+**Fields and Validation:**
+| Field | Data Test ID | Validation |
+|-------|---------------|-------------|
+| Full Name | `test-contact-name` | Required |
+| Email | `test-contact-email` | Must be a valid email (name@example.com) |
+| Subject | `test-contact-subject` | Required |
+| Message | `test-contact-message` | Minimum 10 characters |
+| Submit Button | `test-contact-submit` | Triggers validation |
+| Success Message | `test-contact-success` | Displays on valid submission |
 
-### **CSS**
-Implements:
-- Gradient background matching the provided mock  
-- Glass-style card with rounded corners  
-- Flexbox and CSS Grid for layout control  
-- Hover effects for interactivity  
-- Responsive media queries
+**Error messages**
+Each error element follows the naming convention:
+`test-contact-error-<field>` — e.g. `test-contact-error-email`.
 
-### **JavaScript**
-- Function updates the current time every second  
-- Displays both human-readable and millisecond timestamps  
-- Uses `setInterval()` and `Date()` for real-time refresh  
-
----
-
-## Testing & Verification
-Each major section has `data-testid` attributes to support automated testing and DOM verification (useful for HNG test scripts):
-- `test-user-avatar`  
-- `test-user-name`  
-- `test-user-stack`  
-- `test-user-bio`  
-- `test-user-hobbies`  
-- `test-user-dislikes`  
-- `test-user-social-links`
+**Accessibility Features**
+- Each input has a `<label>` linked via `for` attribute.
+- Errors are tied to inputs using `aria-describedby`.
+- Fully keyboard navigable and responsive across devices.
 
 ---
 
-## Deployment
+### 3. About Me Page (`about.html`)
+A reflective page structured with semantic sections and a consistent dark-themed design.
 
-This app can be easily hosted on:
-- **GitHub Pages**
-  - Push your code to a public repo  
-  - Go to *Settings → Pages → Deploy from branch → main*  
-  - Your project will be live in seconds  
-- **Netlify / Vercel**
-  - Drag and drop the folder into their dashboard
+**Required Sections and Test IDs:**
+| Section | Data Test ID |
+|----------|---------------|
+| Bio | `test-about-bio` |
+| Goals in this Program | `test-about-goals` |
+| Areas of Low Confidence | `test-about-confidence` |
+| Note to Future Self | `test-about-future-note` |
+| Extra Thoughts | `test-about-extra` |
+
+**Semantic Structure**
+- All content is wrapped inside `<main data-testid="test-about-page">`.
+- Each section uses proper `<h2>` headings and `<p>` or `<ul>` elements.
+- Uses accessible color contrast and keyboard-friendly navigation.
+
+---
+
+## Design Guidelines
+
+The visual theme for all pages maintains:
+- A dark translucent card on a soft purple-to-blue gradient background.
+- Rounded edges (`border-radius`).
+- Consistent typography using `'Lucida Sans'` family.
+- Box shadows and smooth hover transitions.
+- Responsive design scaling seamlessly from mobile to desktop.
+
+---
+
+## How to Run Locally
+
+1. **Clone or Download** this project folder.
+2. Open the folder in your code editor (e.g., VS Code).
+3. Use a local development server (recommended) or open any `.html` file directly in your browser.
+
+### Using VS Code Live Server (Recommended)
+- Install the **Live Server** extension in VS Code.
+- Right-click `index.html` → **Open with Live Server**.
+- Your browser will automatically open `http://127.0.0.1:5500/` (or similar).
+
+Now you can navigate between the pages:
+- **Profile Card:** `/index.html`
+- **Contact:** `/contact.html`
+- **About Me:** `/about.html`
+
+---
+
+## Data Test IDs (for HNG13 Validation)
+
+All elements follow strict `data-testid` conventions for automated testing.  
+Examples include:
+- `test-user-name`
+- `test-contact-email`
+- `test-about-goals`
+- `test-contact-success`
+
+These ensure full compliance with the **HNG13 Frontend Internship Testing Standards**.
+
+---
+
+## Accessibility Notes
+
+- All pages are **fully keyboard navigable**.
+- Input fields have associated `<label>`s.
+- Errors use `aria-describedby` for screen readers.
+- Semantic landmarks (e.g., `<main>`, `<section>`, `<article>`) enhance readability and assistive support.
+
+---
+
+## Technical Highlights
+
+- **No frameworks used** — 100% pure HTML, CSS, and vanilla JS.
+- Modular and reusable code structure.
+- Responsive layouts via Flexbox and media queries.
+- Clean typography and contrast ensuring good visual hierarchy.
+- Cross-browser compatible.
 
 ---
 
 ##  Author
 
-**James Kehinde**  
-Frontend Developer — passionate about clean design, reusable components, and performance-first user interfaces.  
-
-> Built for **HNG13 Frontend Internship**  
-> Task: _Profile Card Design Implementation_
+**Name:** James Kehinde  
+**Role:** Frontend Developer (HNG13 Internship)  
+**Email:** [yourname@example.com]  
+**GitHub:** [https://github.com/yourusername](https://github.com/yourusername)
 
 ---
 
 ## License
 
-This project is open-sourced under the **MIT License**.  
-You are free to use, modify, and distribute with attribution.
+This project is open-source and available for educational use under the **MIT License**.
 
----
-
-## Future Improvements (Optional)
-- Add **Dark/Light mode toggle**  
-- Include **animation transitions** for hobbies/dislikes  
-- Integrate with an API for live user data  
-- Add **downloadable vCard** option  
+> “Code with clarity, design with empathy, and always keep learning.” – James Kehinde
